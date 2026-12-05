@@ -1,325 +1,62 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b22"><title>跨年酒格测试｜今晚你是哪一格？</title><style>
-:root{--bg:#111b22;--panel:#1b2b33;--gold:#e8bd78;--mint:#8dd8c8;--muted:#a9b9bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#603b43 0,transparent 38%),radial-gradient(ellipse at 0 45%,#16434b 0,transparent 45%),var(--bg);color:#f6f0e6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:760px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.16em}.gold{color:var(--gold)}section{display:none}section.on{display:block}.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--mint);letter-spacing:.24em;font-size:12px}.hero h1{font-size:clamp(42px,10vw,72px);line-height:1.1;margin:18px 0}.hero h1 span{color:var(--gold)}p{line-height:1.85;color:#d2dcda}.stamp,.card{border:1px solid #61747a;background:#182830dd;padding:20px;margin:20px 0;border-radius:5px}.stamp b{color:var(--gold);letter-spacing:.12em}.btn{padding:14px 20px;border:1px solid var(--gold);background:var(--gold);color:#172128;font-weight:800;border-radius:4px;cursor:pointer}.btn.alt{background:transparent;color:var(--gold)}.progress{height:4px;background:#30434a;margin:28px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}.muted{color:var(--muted);font-size:12px}.qnum{color:var(--mint);font-size:12px;letter-spacing:.16em}.question{font-size:clamp(23px,5vw,32px);line-height:1.5}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opt{text-align:left;padding:16px;background:var(--panel);border:1px solid #425861;color:#f7f0e5;border-radius:5px;line-height:1.7;cursor:pointer}.opt:hover{border-color:var(--gold)}.opt b{color:var(--gold);margin-right:10px}.resultname{font-size:clamp(42px,10vw,66px);color:var(--gold);margin:12px 0}.card h3{font-size:13px;color:var(--gold);letter-spacing:.12em;margin:0 0 10px}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{border:1px solid #537b7b;color:var(--mint);padding:6px 10px;border-radius:99px;font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.foot{text-align:center;color:#7f9297;font-size:11px;margin-top:40px}@media(max-width:520px){.options{grid-template-columns:1fr}.wrap{padding:18px 16px}}
-
-/* Restored pixel-art visual system */
-:root{--bg:#101a27;--panel:#202b49;--gold:#ff65b5;--mint:#4deeea;--muted:#c6d0f5}
-body{background:#101a27;color:#fff5e5}
-.hero{position:relative;isolation:isolate;min-height:calc(100svh - 50px);padding:34px 30px;border:2px solid #b77b4b;background:linear-gradient(90deg,rgba(9,17,29,.88) 0%,rgba(9,17,29,.68) 44%,rgba(9,17,29,.08) 100%),url('assets/pixel-newyear-bar.svg') center/cover no-repeat;box-shadow:8px 8px 0 #080f18}
-.hero h1,.hero p,.hero .stamp,.hero .btn,.hero .eyebrow{position:relative;z-index:1;max-width:560px}
-.hero h1{ text-shadow:4px 4px 0 #542c3d}
-.stamp,.card{border:2px solid #4deeea;background:rgba(17,31,43,.94);box-shadow:4px 4px 0 #09121d}
-.btn{border-radius:0;box-shadow:4px 4px 0 #6e4140;letter-spacing:.04em}
-.btn:active,.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #6e4140}
-#quiz{padding:18px 0 30px}
-.question-art{height:148px;margin:12px 0 20px;border:2px solid #ff65b5;background:linear-gradient(90deg,rgba(11,20,31,.12),rgba(11,20,31,.7)),url('assets/pixel-newyear-bar.svg') center 48%/cover;display:flex;align-items:end;justify-content:flex-end;padding:10px;gap:6px;overflow:hidden}
-.question-art img{height:125px;width:auto;image-rendering:pixelated;filter:drop-shadow(3px 3px 0 #101923)}
-.options{gap:12px}
-.opt{display:flex;align-items:center;gap:12px;min-height:100px;border:2px solid #4c626a;border-radius:0;background:linear-gradient(135deg,#1b2c3b,#14212d);box-shadow:3px 3px 0 #09121b;padding:10px 12px}
-.opt-avatar{width:58px;height:72px;object-fit:contain;flex:none;image-rendering:pixelated}
-.opt b{font-size:14px;align-self:flex-start;border:1px solid #d6a65c;padding:3px 6px;margin:0}
-.opt:hover{border-color:var(--gold);background:#263747}
-.opt-copy{display:block;text-align:left;line-height:1.65}
-.result-avatar-wrap{display:flex;align-items:center;gap:18px;margin:14px 0}
-.result-avatar{width:104px;height:130px;object-fit:contain;image-rendering:pixelated;background:linear-gradient(135deg,#1c2c3b,#101a27);border:2px solid #b77b4b;padding:4px}
-.resultname{margin:0}
-.card{border-radius:0}
-.tag{border-radius:0}
-.foot{padding-top:20px}
-@media(max-width:520px){.hero{padding:24px 18px;background-position:58% center}.options{grid-template-columns:1fr}.opt{min-height:84px}.opt-avatar{width:50px;height:64px}.question-art{height:120px}.question-art img{height:100px}}
-.module{padding:25px 0}.module h2{color:var(--gold)}.field{display:block;margin:12px 0;color:var(--gold)}.field input,.field textarea,.field select{display:block;width:100%;padding:12px;background:#101d29;color:white;border:1px solid #657b7e;margin-top:6px}.recipe{border:1px solid #657b7e;padding:12px;margin:10px 0}.recipe summary{color:var(--gold);cursor:pointer}.notice{color:#a9b9bd;font-size:12px}
-/* Twelve distinct interactive question scenes */
-.question-art{height:auto;min-height:190px;margin:14px 0 22px;border:0;background:transparent;display:block;padding:0;overflow:visible}
-.scene{min-height:190px;position:relative;overflow:hidden;border:2px solid #52627f;background:#202b49;padding:16px;box-shadow:5px 5px 0 #10182b;color:#f8f5ff}
-.scene-kicker{font-size:10px;letter-spacing:.18em;color:#4deeea;margin-bottom:9px}
-.scene-title{font-size:16px;font-weight:800;color:#fff;margin-bottom:12px}
-.scene-chat{background:linear-gradient(145deg,#283c67,#25304f)}
-.chatline{max-width:88%;padding:9px 12px;margin:7px 0;border:1px solid #6b82b7;background:#34466f;color:#fff;border-radius:12px;font-size:13px}
-.chatline:nth-child(even){margin-left:auto;background:#654f9c;border-color:#a58be8}
-.scene-seats{background:radial-gradient(circle at 50% 45%,#4b5d7c,#202b49 65%)}
-.seat-map{height:120px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:330px;margin:auto;padding:10px 26px}
-.seat-map:before{content:"";position:absolute;inset:28px 52px;background:#8b5b77;border:4px solid #f4b7d2;border-radius:22px;box-shadow:inset 0 0 0 5px #5a3c69}
-.seat{z-index:1;border:2px solid #a7d9e8;background:#345b7c;color:white;border-radius:8px;font-size:12px;padding:8px;cursor:pointer}
-.scene-toast{background:linear-gradient(135deg,#2e4269,#5c467d)}
-.scene-toast .chatline{max-width:100%;margin:7px 0}
-.scene-serve{background:radial-gradient(circle at 50% 80%,#7b5274,#263452 62%)}
-.tray{height:86px;display:flex;align-items:center;justify-content:center;gap:18px}
-.glass-pixel{width:42px;height:56px;border:3px solid #c9e9ff;border-top:0;clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);background:linear-gradient(to top,#ff5d9e 0 56%,#ffcbf0 56%);filter:drop-shadow(0 0 9px #ff7bc2)}
-.scene-game{background:linear-gradient(135deg,#30456d,#222942)}
-.scoreboard{display:flex;justify-content:space-around;align-items:center;height:104px}
-.scorebox{padding:12px;border:2px solid #f5ca65;background:#18243e;text-align:center;min-width:72px}
-.scorebox strong{display:block;font-size:27px;color:#ffdc75}
-.scene-cards{background:linear-gradient(135deg,#5c397b,#25345d)}
-.flipdeck{display:flex;gap:12px;justify-content:center;align-items:center;height:110px}
-.flipcard{width:66px;height:90px;border:3px solid #ffd86b;background:repeating-linear-gradient(45deg,#6b4d9a 0 6px,#4b3b79 6px 12px);color:#fff;font-size:24px;box-shadow:3px 3px 0 #1a2039;cursor:pointer}
-.scene-phone{background:linear-gradient(150deg,#182b4c,#384d77)}
-.phone-lock{width:155px;margin:auto;padding:12px;border:3px solid #9cb9ef;border-radius:18px;background:#101c35;text-align:center;box-shadow:0 0 0 4px #50648b}
-.phone-time{font-size:32px;font-weight:900;color:#fff}
-.scene-countdown{background:radial-gradient(circle,#654d9c,#17233d 70%);text-align:center}
-.count-number{font-size:64px;font-weight:1000;letter-spacing:.1em;color:#ffdf79;text-shadow:4px 4px #e65eaa;animation:countPulse 1.2s infinite alternate}
-@keyframes countPulse{to{transform:scale(1.08);filter:brightness(1.3)}}
-.scene-mood{background:linear-gradient(135deg,#33415f,#51466e)}
-.mood-lights{height:28px;background:linear-gradient(90deg,#ff65b5,#ffd166,#4deeea,#9b8cff);opacity:.85;margin:-16px -16px 14px}
-.scene-group{background:linear-gradient(145deg,#243c5e,#473a69)}
-.message-preview{padding:12px;background:#111d36;border:1px solid #647ba8;border-radius:8px;color:#dce8ff;font-size:13px}
-.scene-street{background:linear-gradient(180deg,#283c68,#17243d)}
-.storefronts{display:flex;gap:9px;align-items:end;justify-content:space-around;height:125px}
-.shop{flex:1;min-height:74px;padding:12px 5px 8px;text-align:center;border:2px solid #ffd56b;background:#394b76;color:#fff;font-size:12px;box-shadow:0 -8px 22px #ffb54a44}
-.shop:nth-child(2){min-height:100px;border-color:#ff72b6;box-shadow:0 -8px 22px #ff72b644}
-.scene-capsule{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#293d66,#493b71)}
-.memory-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
-.memory-item{padding:9px 7px;background:#283a60;border:1px solid #7d91c0;color:#fff;font-size:12px;cursor:grab}
-.memory-item.selected{outline:3px solid #ffcf64;background:#624b86}
-.mini-jar{width:82px;height:104px;flex:none;border:4px solid #8fd7e9;border-radius:18px 18px 12px 12px;background:linear-gradient(90deg,#6dc7d855,#d9f7ff44);display:grid;place-items:center;color:#ffe27b;font-size:24px}
-.options{grid-template-columns:1fr 1fr}
-.opt{min-height:78px;display:block;text-align:left;padding:13px;border:2px solid #53668c;background:#263757;box-shadow:3px 3px 0 #10182b}
-.opt-avatar{display:none}
-.opt-copy{font-size:13px}
-.opt b{display:inline-block;margin-right:7px;color:#ffcf64;border:1px solid #ffcf64;padding:2px 6px}
-.opt.chosen{border-color:#ff65b5;background:#49345f;box-shadow:0 0 0 2px #ff65b566}
-@media(max-width:520px){.scene{padding:13px;min-height:175px}.options{grid-template-columns:1fr}.scene-capsule{gap:8px}.memory-item{font-size:11px}.mini-jar{width:68px;height:90px}}
-/* Digital cellar ritual: jar, cloth, cord, seal */
-.capsule-ritual{margin:18px 0 24px;padding:18px;background:linear-gradient(135deg,#24365b,#392d5b);border:2px solid #ff65b5;box-shadow:5px 5px 0 #10182b;text-align:center}
-.ritual-stage{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.ritual-jar{width:86px;height:104px;border:5px solid #8ed8ec;border-radius:15px 15px 22px 22px;background:linear-gradient(90deg,#d9f8ff44,#5dc7d877);position:relative;box-shadow:inset 0 -20px #ffcf6470}
-.ritual-jar:before{content:"";position:absolute;left:22px;top:-15px;width:32px;height:14px;background:#ffd166;border:3px solid #a86eaa}
-.ritual-cloth{position:absolute;top:20px;width:105px;height:28px;background:#ff75b8;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);opacity:0}
-.ritual-cord{position:absolute;width:104px;height:72px;border:4px solid #ffcf64;border-radius:50%;opacity:0}
-.ritual-seal{position:absolute;width:29px;height:29px;border-radius:50%;background:#ff65b5;border:4px solid #ffd166;color:#fff;display:grid;place-items:center;font-size:13px;opacity:0;transform:scale(.2)}
-.ritual-spark{position:absolute;color:#ffdf75;font-size:22px;opacity:0}
-.ritual-running .ritual-cloth{animation:clothDrop .7s .5s forwards}
-.ritual-running .ritual-cord{animation:cordTie .8s 1.3s forwards}
-.ritual-running .ritual-seal{animation:sealStamp .5s 2.1s forwards}
-.ritual-running .ritual-spark{animation:sparkle .8s 2.5s forwards}
-.ritual-running .ritual-jar{animation:jarGlow 3.2s ease}
-@keyframes clothDrop{to{opacity:1;transform:translateY(36px)}}
-@keyframes cordTie{to{opacity:1;transform:scale(.82)}}
-@keyframes sealStamp{to{opacity:1;transform:translateY(28px) scale(1)}}
-@keyframes sparkle{to{opacity:1;transform:translateY(-22px) scale(1.3)}}
-@keyframes jarGlow{50%{filter:drop-shadow(0 0 18px #ff75b8)}}
-
-
-/* Pixel-art cocktail lounge: East-meets-West, matching the original bar scene */
-#bar.module{position:relative;isolation:isolate;padding:22px 16px 28px;border:3px solid #b77b4b;background:linear-gradient(rgba(12,20,33,.94),rgba(12,20,33,.96)),url('assets/pixel-newyear-bar.svg') center/cover fixed;box-shadow:7px 7px 0 #080f18}
-#bar.module:before{content:"";display:block;height:5px;background:repeating-linear-gradient(90deg,#ff65b5 0 12px,#4deeea 12px 24px,#d49a54 24px 36px);margin:-22px -16px 18px}
-#bar.module h2{color:#ffcf83;text-shadow:3px 3px 0 #592f3d;letter-spacing:.08em}
-#bar.module>p:first-of-type{color:#d9e2ff}
-.recipe-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
-.recipe{background:#18263a;border:2px solid #b77b4b;border-radius:0;padding:0;overflow:hidden;box-shadow:4px 4px 0 #080f18}
-.recipe summary{list-style:none;cursor:pointer;padding:14px 13px;font-weight:800;color:#ffcf83;display:flex;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:.02em}
-.recipe summary::-webkit-details-marker{display:none}
-.recipe summary:after{content:"＋";color:#4deeea;font-size:18px;text-shadow:2px 2px 0 #0a1421}
-.recipe[open] summary:after{content:"－"}
-.recipe[open]{border-color:#4deeea}
-.recipe-body{padding:0 14px 15px;color:#e2e8fa;font-size:13px;line-height:1.75;border-top:1px dashed #647b91}
-.recipe-meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}
-.recipe-tag{font-size:11px;color:#4deeea;border:1px solid #4deeea;border-radius:0;padding:3px 7px;background:#122033}
-.recipe-body h4{color:#ff83c4;margin:12px 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.recipe-body p{margin:4px 0;color:#e2e8fa}
-.personal-drink{border:3px solid #ff65b5;background:#202b49;padding:16px;border-radius:0;margin:14px 0 22px;box-shadow:6px 6px 0 #080f18;position:relative}
-.personal-drink:after{content:"✦  HOUSE SPECIAL  ✦";display:block;text-align:right;color:#d49a54;font-size:9px;letter-spacing:.15em;margin-top:12px}
-.personal-drink .eyebrow{font-size:10px;letter-spacing:.16em;color:#4deeea}
-.personal-drink h3{font-size:21px;color:#ffcf83;margin:8px 0;text-shadow:2px 2px 0 #592f3d}
-.personal-drink p{font-size:13px;color:#e2e8fa;line-height:1.7}
-.personal-drink button{margin-top:8px}
-.bar-toolbar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #b77b4b;padding:8px 2px;color:#4deeea;font-size:10px;letter-spacing:.16em}
-.bar-toolbar strong{color:#ff65b5}
-#bar .notice{border-left:3px solid #d49a54;padding:8px 10px;background:#17243a;color:#c6d0f5}
-#bar .btn{border-radius:0;box-shadow:4px 4px 0 #080f18}
-@media(min-width:650px){.recipe-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){#bar.module{padding:18px 12px 24px}#bar.module:before{margin:-18px -12px 16px}}
-
-/* SITE-WIDE ART DIRECTION: 16-bit pixel lounge, East meets West */
-:root{--bg:#101a27;--panel:#202b49;--gold:#d9a85d;--mint:#55d8cf;--muted:#c6d0f5}
-body{background-color:#101a27;background-image:linear-gradient(180deg,rgba(12,20,33,.86),rgba(12,20,33,.96)),url('assets/pixel-newyear-bar.svg');background-size:auto,cover;background-position:center top;background-attachment:fixed}
-section{image-rendering:pixelated}
-section.on{animation:pixelFade .18s steps(3,end)}
-@keyframes pixelFade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
-.module,.card,.stamp,.recipe,.personal-drink,.capsule-ritual{border-radius:0!important}
-.btn,.opt,.seat,.flipcard,.memory-item,.shop,.message-preview,.chatline,.scorebox,.phone-lock,.mini-jar{border-radius:0!important}
-.btn,.opt,.seat,.flipcard,.memory-item{image-rendering:pixelated}
-#quiz{position:relative}
-#quiz .question{color:#fff4df;text-shadow:2px 2px 0 #17243b}
-#quiz .qnum{color:#55d8cf}
-#quiz .question-art{height:auto;min-height:210px;padding:0;border:3px solid #d9a85d;background:linear-gradient(rgba(12,20,33,.16),rgba(12,20,33,.4)),url('assets/pixel-newyear-bar.svg') center 53%/cover;box-shadow:6px 6px 0 #080f18;display:block}
-#quiz .scene{min-height:210px;padding:16px;background-color:rgba(17,29,48,.78);background-image:linear-gradient(rgba(16,26,43,.45),rgba(16,26,43,.72)),url('assets/pixel-newyear-bar.svg');background-size:cover;background-position:center 52%;border:2px solid #d9a85d;box-shadow:inset 0 0 0 3px #101a27,5px 5px 0 #080f18;color:#fff4df;position:relative}
-#quiz .scene:after{content:"";position:absolute;right:9px;top:9px;width:7px;height:7px;background:#ff65b5;box-shadow:-12px 0 #55d8cf,0 12px #d9a85d,-12px 12px #9b8cff;pointer-events:none}
-#quiz .scene-kicker{color:#55d8cf;text-shadow:1px 1px #101a27}
-#quiz .scene-title{color:#ffdc9a;text-shadow:2px 2px #17243b}
-#quiz .chatline{background:#273b58;border:2px solid #d9a85d;box-shadow:3px 3px 0 #101a27}
-#quiz .chatline:nth-child(even){background:#4c3868;border-color:#ff65b5}
-#quiz .seat-map:before{border-radius:0;background:#743c4b;border:4px solid #d9a85d;box-shadow:inset 0 0 0 5px #382c47}
-#quiz .seat{background:#244a5a;border:2px solid #55d8cf;box-shadow:3px 3px 0 #101a27;color:#fff}
-#quiz .tray{background:repeating-linear-gradient(90deg,transparent 0 18px,#d9a85d22 18px 20px)}
-#quiz .glass-pixel{clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);filter:drop-shadow(3px 3px 0 #101a27)}
-#quiz .scorebox{background:#18263b;border:2px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
-#quiz .flipcard{border:3px solid #d9a85d;background:repeating-linear-gradient(90deg,#47336c 0 7px,#30294e 7px 14px);box-shadow:4px 4px 0 #101a27}
-#quiz .phone-lock{background:#111d31;border:4px solid #55d8cf;box-shadow:0 0 0 4px #d9a85d,5px 5px 0 #101a27}
-#quiz .count-number{color:#ffdc9a;text-shadow:4px 4px 0 #a53d72,7px 7px 0 #17243b}
-#quiz .mood-lights{border:2px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
-#quiz .message-preview{background:#17243b;border:2px solid #55d8cf;box-shadow:4px 4px 0 #101a27}
-#quiz .shop{background:#354362;border:2px solid #d9a85d;box-shadow:0 -7px 0 #101a27,0 -13px 0 #d9a85d}
-#quiz .memory-item{background:#253855;border:2px solid #55d8cf;box-shadow:3px 3px 0 #101a27}
-#quiz .memory-item.selected{outline:3px solid #ff65b5;background:#533c68}
-#quiz .mini-jar{background:repeating-linear-gradient(90deg,#2b6676 0 7px,#398395 7px 14px);border:4px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
-#quiz .options{gap:13px}
-#quiz .opt{background:linear-gradient(135deg,#21354c,#172538);border:2px solid #d9a85d;box-shadow:4px 4px 0 #080f18;color:#fff4df}
-#quiz .opt:hover,#quiz .opt.chosen{border-color:#ff65b5;background:#3b3154}
-#quiz .opt b{color:#55d8cf;border-color:#55d8cf}
-#result .card,#result .stamp{background:rgba(19,31,49,.96);border:2px solid #d9a85d;box-shadow:5px 5px 0 #080f18}
-#result .result-avatar{background:#1c2c43;border:3px solid #d9a85d;box-shadow:4px 4px 0 #080f18;image-rendering:pixelated}
-#result .resultname{color:#ffdc9a;text-shadow:3px 3px 0 #6b3454}
-#capsule .capsule-ritual{background:linear-gradient(rgba(16,26,43,.78),rgba(16,26,43,.88)),url('assets/pixel-newyear-bar.svg') center/cover;border:3px solid #d9a85d;box-shadow:6px 6px 0 #080f18}
-#capsule .ritual-jar{border-radius:0;background:repeating-linear-gradient(90deg,#397789 0 8px,#4d98a2 8px 16px);border:4px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
-#capsule .ritual-cloth{background:#a9445d;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
-#capsule .ritual-cord{border-radius:0;border:4px solid #ffcf64}
-#capsule .ritual-seal{border-radius:0;background:#b84455;border:3px solid #ffcf64}
-#capsule .ritual-stage{background:rgba(12,20,33,.28);border-bottom:2px dashed #d9a85d}
-#bar .recipe summary{background:repeating-linear-gradient(90deg,#18263a 0 24px,#1d2c43 24px 48px)}
-#bar .recipe-body{background:rgba(12,20,33,.35)}
-@media(max-width:520px){#quiz .scene{min-height:190px;padding:13px}#quiz .question-art{min-height:190px}}
-
-#matecard{border:3px solid #d9a85d;background:#17263c;box-shadow:5px 5px 0 #080f18;border-radius:0}
-.pair-result{padding:14px;background:linear-gradient(135deg,#263957,#3b3155);border:2px solid #ff65b5;box-shadow:4px 4px 0 #101a27;margin:8px 0 14px}
-.pair-kicker{font-size:10px;letter-spacing:.15em;color:#55d8cf}
-.pair-title{font-size:28px;font-weight:900;color:#ffdc9a;text-shadow:3px 3px #7d3d62;margin:8px 0}
-.pair-desc{font-size:14px;line-height:1.8;color:#fff4df}
-.pair-types{border-top:1px dashed #d9a85d;padding-top:10px;color:#55d8cf;font-size:12px;line-height:1.9}
-</style></head><body><main class="wrap"><div class="top"><b class="gold">酒格研究所 · NEW YEAR EDITION</b><span>VOL. 01</span></div>
-<section id="home" class="on"><div class="hero"><div class="eyebrow">A NIGHT TO REMEMBER</div><h1>今晚，<br>你是哪一格<span>？</span></h1><p>从第一轮碰杯到零点之后，十二个瞬间，记录你在朋友面前最自然的反应。测测你的跨年酒格，再找一个真正合拍的酒搭子。</p><div class="stamp"><b>测的不是酒量，是你的今晚状态。</b><div class="muted">12 道情境题 · 16 种酒格 · 好友默契测试</div></div><button class="btn" id="start">开启今晚的酒格档案 ↗</button><div class="actions"><button class="btn alt" onclick="page('friend')">好友匹配</button><button class="btn alt" onclick="page('bar')">专属调酒</button><button class="btn alt" onclick="page('capsule')">数字封藏</button></div><p class="muted">本测试仅供娱乐与互动，不构成心理测评或人格诊断。未成年人请勿饮酒。</p></div></section>
-<section id="quiz"><div class="progress"><i id="bar"></i></div><div class="qnum" id="num"></div><div class="question-art" id="questionArt"></div><h2 class="question" id="question"></h2><div class="options" id="options"></div></section>
-<section id="result"><div class="qnum">YOUR NEW YEAR PROFILE</div><div class="result-avatar-wrap"><img class="result-avatar" id="resultAvatar" alt="酒格像素角色"><div class="resultname" id="name"></div></div><div class="gold" id="drink"></div><div class="tags" id="tags"></div><div class="card"><h3>你的酒格画像</h3><p id="desc"></p></div><div class="card"><h3>今晚的你</h3><p id="scene"></p></div><div class="card"><h3>专属调酒风味灵感</h3><p id="flavor"></p><p class="muted">配方仍需调酒师打样核验；本页不提供酒精摄入建议。</p></div><div class="card" id="matecard" hidden><h3>你们的酒搭子默契</h3><p id="mate"></p></div><div class="actions"><button class="btn" onclick="page('bar')">打开专属调酒台</button><button class="btn alt" onclick="page('capsule')">开启数字封藏</button><button class="btn" id="invite">邀请朋友测默契</button><button class="btn alt" id="copy">复制我的酒格</button><button class="btn alt" id="again">重新测试</button></div><p class="muted">邀请链接只包含本次选项编码，不收集个人身份信息。</p></section><section id="friend" class="module"><h2>好友酒搭子</h2><p>完成测试后复制邀请链接，朋友答完同一套题，即可比较双方酒格与共同、不同的选择。</p><button class="btn" onclick="page('home')">开始测试</button></section>
-<section id="bar" class="module">
-<h2>专属调酒台</h2>
-<p>先看本次为你匹配的专属调酒，再慢慢逛完整酒单。每一款都保留独立配方卡。</p>
-<div id="personalDrink" class="personal-drink"><div class="eyebrow">YOUR MATCH · 本次专属调酒</div><h3>完成测试后解锁你的专属调酒</h3><p>你的匹配酒款会在这里优先展示；下方是完整16款酒单，可逐款展开查看。</p></div>
-<div class="bar-toolbar"><span>THE COCKTAIL MENU</span><strong>16 DRINKS</strong></div>
-<div id="recipeList" class="recipe-grid"><details class="recipe" id="recipe-0"><summary>01 · 特曲晶彩花椒菠萝</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">酸爽明亮</span><span class="recipe-tag">基酒：特曲晶彩</span><span class="recipe-tag">菠萝、花椒</span></div><h4>主配方</h4><p>当前可检索到的原稿记录了酒款名称与风味方向，尚未检索到这款的完整用量和制作步骤。</p><h4>风味原料</h4><p>菠萝、花椒</p><h4>制作方式</h4><p>原稿未载明具体工艺</p></div></details>
-<details class="recipe" id="recipe-1"><summary>02 · 黑盖蓝莓酸酒</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">酸爽明亮</span><span class="recipe-tag">基酒：黑盖</span><span class="recipe-tag">蓝莓</span></div><h4>主配方</h4><p>黑盖 20ml + 蓝莓泥 25ml + 柠檬 15ml + 糖浆 8ml + 鹰嘴豆汁/蛋清 15ml（可选）。</p><h4>风味原料</h4><p>蓝莓泥、柠檬、糖浆、鹰嘴豆汁或蛋清（可选）</p><h4>制作方式</h4><p>加冰摇匀，双重过滤入杯。</p></div></details>
-<details class="recipe" id="recipe-2"><summary>03 · 百调精酿青梅</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">酸爽明亮</span><span class="recipe-tag">基酒：百调精酿</span><span class="recipe-tag">青梅</span></div><h4>主配方</h4><p>百调精酿 130ml + 李梅梅 35ml + 青柠 8ml + 苏打 20ml（可选）。</p><h4>风味原料</h4><p>李梅梅、青柠、苏打（可选）</p><h4>制作方式</h4><p>杯中加冰，先加入李梅梅与青柠，再缓慢倒入精酿；啤酒最后加入，不摇晃。</p></div></details>
-<details class="recipe" id="recipe-3"><summary>04 · 李梅梅桂花青梅冷萃</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">酸爽明亮</span><span class="recipe-tag">基酒：李梅梅</span><span class="recipe-tag">青梅、桂花</span></div><h4>主配方</h4><p>李梅梅 50ml + 冷萃乌龙 30ml + 桂花糖浆 6ml + 柠檬 10ml + 苏打 30ml。</p><h4>风味原料</h4><p>冷萃乌龙、桂花糖浆、柠檬、苏打</p><h4>制作方式</h4><p>加冰摇匀后过滤入杯，最后补苏打。</p></div></details>
-<details class="recipe" id="recipe-4"><summary>05 · 高光玫瑰荔枝马天尼</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清甜柔和</span><span class="recipe-tag">基酒：高光</span><span class="recipe-tag">玫瑰、荔枝</span></div><h4>主配方</h4><p>高光 25ml + 荔枝汁 30ml + 玫瑰糖浆 5ml + 柠檬 8ml + 干味美思 10ml（可选）。</p><h4>风味原料</h4><p>荔枝汁、玫瑰糖浆、柠檬、干味美思（可选）</p><h4>制作方式</h4><p>加冰摇匀，双重过滤入冰镇马天尼杯。</p></div></details>
-<details class="recipe" id="recipe-5"><summary>06 · 二曲西瓜薄荷</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清甜柔和</span><span class="recipe-tag">基酒：二曲/头曲（原稿配方使用头曲）</span><span class="recipe-tag">西瓜、薄荷</span></div><h4>主配方</h4><p>头曲 20ml + 西瓜汁 55ml + 青柠 10ml + 薄荷糖浆 5ml + 苏打 70ml。</p><h4>风味原料</h4><p>西瓜汁、青柠、薄荷糖浆、苏打</p><h4>制作方式</h4><p>加冰摇匀后倒入高球杯，补苏打轻搅。</p></div></details>
-<details class="recipe" id="recipe-6"><summary>07 · 黑盖蜜桃乌梅宾治</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清甜柔和</span><span class="recipe-tag">基酒：黑盖</span><span class="recipe-tag">蜜桃、乌梅</span></div><h4>主配方</h4><p>黑盖 15ml + 蜜桃汁 40ml + 酸梅汤 50ml + 柠檬 8ml + 蜂蜜糖浆 5ml + 苏打 40ml。</p><h4>风味原料</h4><p>蜜桃汁、酸梅汤、柠檬、蜂蜜糖浆、苏打</p><h4>制作方式</h4><p>加冰摇匀，过滤入杯后补苏打。</p></div></details>
-<details class="recipe" id="recipe-7"><summary>08 · 百调精酿白桃茉莉</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清甜柔和</span><span class="recipe-tag">基酒：百调精酿（原稿建议）</span><span class="recipe-tag">白桃、茉莉</span></div><h4>主配方</h4><p>百调精酿 140ml + 白桃汁 30ml + 茉莉茶 20ml + 柠檬 5ml。</p><h4>风味原料</h4><p>白桃汁、茉莉茶、柠檬</p><h4>制作方式</h4><p>杯中加冰，先加入白桃汁、茉莉茶与柠檬，最后缓慢倒入精酿，不摇晃。</p></div></details>
-<details class="recipe" id="recipe-8"><summary>09 · 茗酿咖啡马天尼</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">醇厚温润</span><span class="recipe-tag">基酒：茗酿</span><span class="recipe-tag">咖啡</span></div><h4>主配方</h4><p>茗酿 15ml + 浓缩咖啡 25ml + 咖啡利口酒 15ml + 糖浆 5ml + 盐水 1 滴。</p><h4>风味原料</h4><p>浓缩咖啡、咖啡利口酒、糖浆、盐水</p><h4>制作方式</h4><p>加冰充分摇匀，过滤入冰镇马天尼杯。</p></div></details>
-<details class="recipe" id="recipe-9"><summary>10 · 特曲晶彩陈皮曼哈顿</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">醇厚温润</span><span class="recipe-tag">基酒：特曲晶彩</span><span class="recipe-tag">陈皮</span></div><h4>主配方</h4><p>当前可检索到的原稿有“1952 陈皮曼哈顿式”：1952 15ml + 甜味美思 15ml + 陈皮糖浆 5ml + 苦精 1–2 dash；并非明确标注为特曲晶彩版本。</p><h4>风味原料</h4><p>甜味美思、陈皮糖浆、苦精</p><h4>制作方式</h4><p>原稿建议加冰搅拌后滤入冰镇杯；基酒版本需按原酒单复核。</p></div></details>
-<details class="recipe" id="recipe-10"><summary>11 · 窖龄桂花</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">醇厚温润</span><span class="recipe-tag">基酒：窖龄酒</span><span class="recipe-tag">桂花</span></div><h4>主配方</h4><p>窖龄酒 20ml + 桂花蜂蜜糖浆 5ml + 芳香苦精 2 dash + 橙皮。</p><h4>风味原料</h4><p>桂花蜂蜜糖浆、芳香苦精、橙皮</p><h4>制作方式</h4><p>加冰搅拌至冰透，滤入杯中，以橙皮表达香气。</p></div></details>
-<details class="recipe" id="recipe-11"><summary>12 · 国窖橙香</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">醇厚温润</span><span class="recipe-tag">基酒：国窖1573</span><span class="recipe-tag">橙香</span></div><h4>主配方</h4><p>国窖 1573 15ml + 橙皮糖浆 5ml + 芳香苦精 2 dash + 少量水 + 橙皮。</p><h4>风味原料</h4><p>橙皮糖浆、芳香苦精、少量水、橙皮</p><h4>制作方式</h4><p>加冰搅拌，滤入冰镇杯，以橙皮装饰。</p></div></details>
-<details class="recipe" id="recipe-12"><summary>13 · 百调精酿热带沙瓦</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清苦馥郁</span><span class="recipe-tag">基酒：百调精酿</span><span class="recipe-tag">热带水果</span></div><h4>主配方</h4><p>百调精酿 150ml + 百香果汁 20ml + 柠檬 8ml + 蜂蜜糖浆 5ml。</p><h4>风味原料</h4><p>百香果汁、柠檬、蜂蜜糖浆</p><h4>制作方式</h4><p>杯中加冰，加入果汁与糖浆轻搅，最后缓慢补入精酿。</p></div></details>
-<details class="recipe" id="recipe-13"><summary>14 · 高光柠檬乌龙苏打</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清苦馥郁</span><span class="recipe-tag">基酒：高光</span><span class="recipe-tag">柠檬、乌龙</span></div><h4>主配方</h4><p>高光 20ml + 冷泡乌龙 40ml + 柠檬 8ml + 苏打 100ml + 糖浆 0–5ml。</p><h4>风味原料</h4><p>冷泡乌龙、柠檬、苏打、糖浆（可选）</p><h4>制作方式</h4><p>冰杯中加入高光、乌龙与柠檬，轻搅后补苏打。</p></div></details>
-<details class="recipe" id="recipe-14"><summary>15 · 二曲薄荷柠檬苏打</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清苦馥郁</span><span class="recipe-tag">基酒：二曲</span><span class="recipe-tag">薄荷、柠檬</span></div><h4>主配方</h4><p>二曲 15ml + 柠檬 8ml + 薄荷糖浆 5ml + 苏打 120ml。</p><h4>风味原料</h4><p>柠檬、薄荷糖浆、苏打</p><h4>制作方式</h4><p>杯中加冰，加入二曲、柠檬与薄荷糖浆，补苏打轻搅。</p></div></details>
-<details class="recipe" id="recipe-15"><summary>16 · 茗酿青瓜气泡</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">清苦馥郁</span><span class="recipe-tag">基酒：茗酿</span><span class="recipe-tag">青瓜、气泡</span></div><h4>主配方</h4><p>茗酿 15ml + 黄瓜汁 25ml + 汤力水 100ml + 青柠 5ml + 盐水 1–2 滴。</p><h4>风味原料</h4><p>黄瓜汁、汤力水、青柠、盐水</p><h4>制作方式</h4><p>加冰直调，轻轻搅匀即可。</p></div></details></div>
-<p class="notice">配方以项目原稿为准；未在当前配方资料中检索到具体用量的酒款，不擅自补写比例。实际制作前请完成打样与酒精度核验，并提供无酒精版本。</p>
-<div class="actions"><button class="btn alt" onclick="page('result')">返回我的结果</button><button class="btn" onclick="page('capsule')">去数字封藏</button></div>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d25">
+<title>今夜，什么酒格？</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="pixel.js" defer></script>
+<link rel="stylesheet" href="scenes.css">
+<script src="profiles.js" defer></script>
+<script src="scenes.js" defer></script>
+<script src="match-data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="wrap header">
+<a class="brand" href="#"><span class="seal">酒</span> 今夜酒格</a>
+<nav aria-label="体验导航"><a href="#match">酒搭子</a><a href="#capsule">数字封藏</a></nav>
+</header>
+<main id="main" class="wrap">
+<section id="home">
+<div class="hero">
+<div class="hero-copy">
+<p class="eyebrow">跨年夜酒格测试</p>
+<h1>跨年夜，<br>你是哪种<span>酒格？</span></h1>
+<p class="intro">和朋友去海岸酒吧跨年。<br>从见面前到散场，用 12 个选择测出你的酒格。</p>
+<a class="button" href="#quiz">开始测酒格</a>
+</div>
+<div class="art"><img src="bar.webp" alt="霓虹灯照亮木格窗、酒坛与西式吧台"></div>
+</div>
+<div class="features">
+<a href="#quiz"><span>✷</span><h2>测测你的酒格</h2><p>答完 12 题，解锁 16 种酒格之一，找到对应的泸州老窖主题调酒。</p></a>
+<a href="#match"><span>◇</span><h2>找你的酒搭子</h2><p>邀朋友一起测，看看你们是同频还是互补。</p></a>
+<a href="#capsule"><span>✧</span><h2>封藏一刻</h2><p>把今夜的情绪和一段记忆，留给未来的自己。</p></a>
+</div>
 </section>
-<section id="capsule" class="module"><div class="capsule-ritual" id="capsuleRitual"><div class="scene-kicker">LUZHOU CELLAR · MEMORY SEALING</div><h2>把今晚，封进时间里</h2><div class="ritual-stage"><div class="ritual-jar"></div><div class="ritual-cloth"></div><div class="ritual-cord"></div><div class="ritual-seal">印</div><div class="ritual-spark" style="left:25%">✦</div><div class="ritual-spark" style="right:24%">✧</div></div><p id="ritualCaption">一坛记忆，等待封藏。</p><button class="btn" type="button" id="runSeal">开始封藏仪式</button></div><h2>数字封藏</h2><p>可以独自封藏，也可以与朋友共同留下记忆。</p><label class="field">封藏方式<select id="capsuleMode"><option value="private">个人封藏</option><option value="shared">共同封藏</option></select></label><label class="field">标题<input id="capsuleTitle"></label><label class="field">写给未来的话<textarea id="capsuleText"></textarea></label><label class="field">照片<input id="capsulePhoto" type="file" accept="image/*"></label><label class="field">语音记录 <button class="btn alt" type="button" id="recordAudio">开始录音</button> <span id="recordState">尚未录音</span></label><audio id="audioPreview" controls hidden style="width:100%"></audio><label class="field">可见范围<select id="capsuleVisibility"><option value="private">仅自己可见</option><option value="both">共同封藏者可见</option></select></label><label class="field">开启日期<input id="openDate" type="date"></label><button class="btn" onclick="saveCapsule()">封存记忆</button><div id="capsuleArchive"></div><p class="notice">当前为静态网站原型，内容保存在本机浏览器；跨设备同步需接入数据库。</p></section><div class="foot">每一杯都有自己的风味，每一次相聚都值得封藏。<br>理性饮酒 · 未成年人请勿饮酒</div></main>
-<script>
-const Q=[
-["离见面还有一小时，你最期待今晚什么？",["今晚喝什么？想尝一杯没试过的风味。","想挨着朋友坐，把去年没聊完的话接着讲。","希望认识几个新朋友，散场还能约下次。","想卡着零点举杯，痛快和今年说再见。"]],
-["刚到酒吧，整桌还空着，你挑哪个位置？",["灯下那张椅子，今晚这身值得好好出片。","靠过道，喜欢的歌一响就能起身。","沙发最里面，想先安静坐一会儿。","靠窗，已经想好今晚朋友圈配什么文案。"]],
-["好朋友刚坐下就说：「这一年过得太累了。」你会？",["先给TA倒杯水，坐近一点听TA慢慢说。","开个玩笑：「恭喜，明年又有新关卡了。」","认真告诉TA：「你把最难的事扛过来了，我真佩服你。」","接一句自己的经历，把大家都拉进话题。"]],
-["第一轮酒刚上桌，你会？",["先尝一口，认真辨认里面的香气。","招呼大家摆好姿势，先拍几张合照。","直接说出自己的口味偏好，不盲目跟风。","想起去年聚会喝过的味道，和朋友聊起来。"]],
-["一场桌游结束，你输了。你会？",["笑着说刚才是热身，下一局认真来。","给赢家鼓掌，再提议加赛一局。","复盘刚才哪一步判断失误。","夸一句对方赢得漂亮，顺手把气氛接住。"]],
-["真心话大冒险轮到你，你会？",["选真心话，说出一个藏了很久的小秘密。","选大冒险，直接上场完成挑战。","不想勉强自己，坦然选择跳过或换题。","主动加码，盲抽一个挑战。"]],
-["离零点还有二十分钟，你突然想起什么？",["想再试试另一种风味，慢慢等零点。","第二场去哪儿？已经开始张罗续摊。","想起一句话，准备写下来留给明年的自己。","看一眼时间，盘算散场路线和回家安排。"]],
-["全场开始倒数，你在做什么？",["镜头对着朋友，记录一起跨年的瞬间。","站起来跟着音乐跳，拉朋友一起加入。","安静举杯，享受这一刻。","招呼还没融入的人一起倒数。"]],
-["喊完「一」，你心里是什么感觉？",["这一秒太值得记住了，想再细品一会儿。","开心到停不下来，还想继续热闹。","突然有点感慨，想对朋友说句真心话。","终于跨年了，今晚到这里刚刚好。"]],
-["群里有人问：「跨完了，接下来呢？」你想发什么？",["再开一局！这次换个玩法。","本局跨年通关，明天睡到自然醒。","门口那家还亮着灯，有人想吃口热的吗？","我先撤啦，今晚已经很开心了。"]],
-["快散场了，有人问明年还一起跨年吗？你会？",["约啊，明年还来试试新酒、新味道。","当然，明年我来组局，大家都别缺席。","还来这儿吧，明年再拍一张同样的合照。","约。不过下次咱们找个能好好聊天的地方。"]],
-["如果把今晚封存，明年再打开，你想放进去什么？",["一张风味记录卡，记下今晚尝到的新味道。","一张大家笑得很夸张的合照。","一段语音，把今晚想说的话留给明年的自己。","一张回家路上的照片，记住散场时的心情。"]]
-];
-const K=[
-["酒蒙子","怀旧狂人","酒桌外交官","朋友圈诗人"],["出片狂","舞池霸王","安静美人","朋友圈诗人"],["安静美人","午夜谐星","捧场担当","酒桌外交官"],["酒蒙子","出片狂","真话刺客","怀旧狂人"],["酒桌玩咖","午夜谐星","酒桌判官","捧场担当"],["真话刺客","舞池霸王","一杯倒","酒桌玩咖"],["酒蒙子","夜宵侦察兵","朋友圈诗人","早退冠军"],["出片狂","舞池霸王","安静美人","酒桌外交官"],["断片绝缘体","舞池霸王","真话刺客","早退冠军"],["酒桌玩咖","午夜谐星","夜宵侦察兵","早退冠军"],["夜宵侦察兵","酒桌外交官","怀旧狂人","安静美人"],["酒蒙子","出片狂","朋友圈诗人","早退冠军"]];
-const P={
-"酒蒙子":["特曲晶彩花椒菠萝","对新味道保持好奇，愿意细尝、比较，也乐于分享发现。","酸爽明亮：花椒轻麻与菠萝果香，鲜明而有探索感。"],
-"真话刺客":["百调精酿白桃茉莉","表达有门槛，但开口时直接真诚；重要的话会在合适时刻说出来。","清甜柔和：白桃果香与茉莉花香相互衬托。"],
-"舞池霸王":["李梅梅桂花青梅冷萃","节奏和熟悉旋律容易点亮兴奋，常用动作表达快乐。","酸爽明亮：青梅酸香与桂花香气交叠。"],
-"早退冠军":["二曲薄荷柠檬苏打","对满足感和结束时机敏锐，知道何时尽兴，也懂得体面收尾。","清苦馥郁：薄荷与柠檬带来清凉、轻快的风味。"],
-"出片狂":["高光玫瑰荔枝马天尼","擅长捕捉现场光线与瞬间，希望把重要时刻认真留存。","清甜柔和：玫瑰与荔枝香气柔和交织。"],
-"午夜谐星":["黑盖蓝莓酸酒","善于用幽默化解尴尬，让紧张气氛重新松弛。","酸爽明亮：蓝莓果酸与清亮酒体相映。"],
-"酒桌玩咖":["百调精酿青梅","享受游戏与未知，越有挑战越容易投入。","酸爽明亮：青梅酸香清爽直接。"],
-"酒桌外交官":["百调精酿热带沙瓦","乐于连接不同的人，能自然把话题和气氛传递给整桌。","清苦馥郁：热带果香与清爽酸感交织。"],
-"安静美人":["特曲晶彩陈皮曼哈顿","不一定抢占话题，却能稳定陪伴别人，也享受热闹中的自在。","醇厚温润：陈皮清苦香气与醇厚酒体形成平衡。"],
-"捧场担当":["黑盖蜜桃乌梅宾治","看得见别人的努力，愿意给出具体、真诚的肯定。","清甜柔和：蜜桃甜香与乌梅酸甜相衬。"],
-"朋友圈诗人":["茗酿咖啡马天尼","容易从日常瞬间捕捉情绪与意义，喜欢为当下找到一句表达。","醇厚温润：咖啡香气与酒体融合，层次沉稳。"],
-"怀旧狂人":["窖龄桂花","对共同经历和熟悉细节有很强记忆，珍惜关系延续的仪式感。","醇厚温润：桂花香气带出温暖熟悉的气息。"],
-"一杯倒":["二曲西瓜薄荷","对身体感受敏锐，懂得及时放慢节奏，在陪伴中找到舒服的位置。","清甜柔和：西瓜清甜与薄荷清凉相遇。"],
-"断片绝缘体":["国窖橙香","重视过程和细节，能在热闹中保持清醒，愿意把经历完整记录。","醇厚温润：橙香明亮，与有厚度的酒体形成对照。"],
-"酒桌判官":["高光柠檬乌龙苏打","观察细致，重视规则与体验，能指出问题，也会给出具体判断。","清苦馥郁：柠檬清新与乌龙茶香交错。"],
-"夜宵侦察兵":["茗酿青瓜气泡","擅长发现聚会下一站，喜欢把热闹延续成温暖陪伴。","清苦馥郁：青瓜清香与气泡感带来清爽体验。"]
-};
-let a=[],i=0,friend=null,current="";
-const el=id=>document.getElementById(id);
-function page(id){document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));el(id).classList.add("on");if(id==="bar"){renderDrinkData();renderPersonalDrink()}scrollTo(0,0)}
-const AVATAR={"酒蒙子":"avatar-01.svg","怀旧狂人":"avatar-02.svg","酒桌外交官":"avatar-03.svg","朋友圈诗人":"avatar-04.svg","出片狂":"avatar-05.svg","舞池霸王":"avatar-06.svg","安静美人":"avatar-07.svg","午夜谐星":"avatar-08.svg","捧场担当":"avatar-09.svg","酒桌玩咖":"avatar-10.svg","酒桌判官":"avatar-11.svg","真话刺客":"avatar-12.svg","一杯倒":"avatar-13.svg","早退冠军":"avatar-14.svg","断片绝缘体":"avatar-15.svg","夜宵侦察兵":"avatar-16.svg"};
-function sceneMarkup(n){const scenes=[
-'<div class="scene scene-chat"><div class="scene-kicker">23:10 · 跨年群聊</div><div class="scene-title">「今晚碰头，大家想怎么玩？」</div><div class="chatline">今晚喝什么？我想试试新口味。</div><div class="chatline">去年没聊完的，今晚接着讲。</div><div class="chatline">听说会来新朋友，期待认识一下。</div><div class="chatline">零点一起举杯，给今年一个句点。</div></div>',
-'<div class="scene scene-seats"><div class="scene-kicker">BAR MAP · 卡座选择</div><div class="scene-title">挑一个你最想坐的位置</div><div class="seat-map"><button class="seat">A · 灯下</button><button class="seat">B · 过道</button><button class="seat">C · 沙发内侧</button><button class="seat">D · 靠窗</button></div></div>',
-'<div class="scene scene-toast"><div class="scene-kicker">FRIENDS · 对话现场</div><div class="scene-title">朋友说：「这一年过得也太累了。」</div><div class="chatline">朋友：真的有点撑不住了。</div><div class="chatline">你会怎么接住这句话？</div></div>',
-'<div class="scene scene-serve"><div class="scene-kicker">FIRST ROUND · 上酒时刻</div><div class="scene-title">第一轮酒刚刚端上桌</div><div class="tray"><div class="glass-pixel"></div><div class="glass-pixel" style="background:linear-gradient(to top,#4cc9f0 0 56%,#d9f6ff 56%)"></div><div class="glass-pixel" style="background:linear-gradient(to top,#a66cff 0 56%,#f1d8ff 56%)"></div></div></div>',
-'<div class="scene scene-game"><div class="scene-kicker">GAME OVER · 本局结算</div><div class="scene-title">最后一轮结束，你输了</div><div class="scoreboard"><div class="scorebox">YOU<strong>08</strong></div><div style="font-size:24px;color:#ffcf64">VS</div><div class="scorebox">FRIEND<strong>10</strong></div></div></div>',
-'<div class="scene scene-cards"><div class="scene-kicker">TRUTH OR DARE · 抽牌</div><div class="scene-title">轮到你了，选一张牌</div><div class="flipdeck"><button class="flipcard">✦</button><button class="flipcard">?</button><button class="flipcard">★</button><button class="flipcard">?</button></div></div>',
-'<div class="scene scene-phone"><div class="scene-kicker">23:40 · LOCK SCREEN</div><div class="phone-lock"><div class="scene-kicker">12月31日 · 星期四</div><div class="phone-time">23:40</div><div style="font-size:11px;color:#9cb9ef">距离新年还有 20 分钟</div></div></div>',
-'<div class="scene scene-countdown"><div class="scene-kicker">NEW YEAR COUNTDOWN</div><div class="scene-title">全场一起倒数</div><div class="count-number">3 · 2 · 1</div><div style="color:#fff">这一秒，你会做什么？</div></div>',
-'<div class="scene scene-mood"><div class="mood-lights"></div><div class="scene-kicker">AFTER MIDNIGHT · 情绪停格</div><div class="scene-title">欢呼声慢慢落下，留意此刻心里的声音</div><div class="chatline">灯光暗下来，时间好像慢了一点。</div></div>',
-'<div class="scene scene-group"><div class="scene-kicker">GROUP CHAT · 00:08</div><div class="scene-title">群里弹出：「跨完了，接下来呢？」</div><div class="message-preview">朋友A：还不想回家！<br>朋友B：我都可以，你们决定～<br>你准备发送一条什么消息？</div></div>',
-'<div class="scene scene-street"><div class="scene-kicker">AFTER PARTY · 街口</div><div class="scene-title">冷风吹来，街边还有几家店亮着灯</div><div class="storefronts"><div class="shop">热食窗口</div><div class="shop">夜宵小店</div><div class="shop">老地方</div></div></div>',
-'<div class="scene scene-capsule"><div><div class="scene-kicker">MEMORY CAPSULE</div><div class="scene-title">挑一件回忆，放进明年的时间胶囊</div><div class="memory-items"><button class="memory-item" draggable="true" data-memory="0">✦ 小酒签</button><button class="memory-item" draggable="true" data-memory="1">▤ 计分纸</button><button class="memory-item" draggable="true" data-memory="2">♫ 十秒录音</button><button class="memory-item" draggable="true" data-memory="3">▧ 柠檬照片</button></div></div><div class="mini-jar" id="memoryJar">✧<small style="font-size:9px">放入</small></div></div>'
-];return scenes[n]}
-function render(){el("num").textContent="QUESTION "+String(i+1).padStart(2,"0")+" / 12";el("bar").style.width=(i/12*100)+"%";el("question").textContent=Q[i][0];el("questionArt").innerHTML=sceneMarkup(i);el("options").innerHTML=Q[i][1].map((v,j)=>'<button class="opt" data-j="'+j+'"><span class="opt-copy"><b>'+String.fromCharCode(65+j)+'</b> '+v+'</span></button>').join("");document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.j));document.querySelectorAll(".seat").forEach(b=>b.onclick=()=>choose(["A","B","C","D"].indexOf(b.textContent[0])));document.querySelectorAll(".flipcard").forEach((b,j)=>b.onclick=()=>{b.textContent=Q[i][1][j];b.style.background="#ff65b5";b.style.fontSize="11px";setTimeout(()=>choose(j),550)});document.querySelectorAll(".memory-item").forEach((b,j)=>{b.onclick=()=>choose(j);b.ondragstart=e=>e.dataTransfer.setData("text/plain",String(j))});let jar=document.getElementById("memoryJar");if(jar){jar.ondragover=e=>e.preventDefault();jar.ondrop=e=>{e.preventDefault();let j=Number(e.dataTransfer.getData("text/plain"));if(j>=0&&j<4)choose(j)}}}
-function choose(j){a.push(j);i++;if(i<12)render();else result()}
-
-const flavorGroup={
-"酒蒙子":"A","午夜谐星":"A","酒桌玩咖":"A","舞池霸王":"A",
-"出片狂":"B","一杯倒":"B","捧场担当":"B","真话刺客":"B",
-"朋友圈诗人":"C","安静美人":"C","怀旧狂人":"C","断片绝缘体":"C",
-"酒桌外交官":"D","酒桌判官":"D","早退冠军":"D","夜宵侦察兵":"D"
-};
-const pairProfiles={
-"AA":["天选酒搭子","你们都容易被新鲜事点燃，也习惯直接表达喜好。从第一杯想尝什么，到什么时候觉得尽兴，常常一拍即合。和对方在一起，最自在的是不用猜。"],
-"AB":["最佳拍档","一个人跃跃欲试，另一个乐于回应。一句「我有点想试试」遇上一句「走，我陪你」，原本只在心里闪过的念头，就成了两个人共同的经历。"],
-"AC":["灵魂伴侣","一个人习惯直说，另一个听得出话里的在意。直率的人可以安心说出脆弱，细腻的人也有勇气先开口。那些没想好怎么表达的话，对方往往懂。"],
-"AD":["欢喜冤家","一个人相信第一感受，另一个喜欢追问缘由。你们享受被对方挑战时那一点不服气，越是意见不同，越想听听对方下一句会怎么说。"],
-"BB":["互宠好友","你们都愿意把欣赏说出口，也容易被对方的喜悦感染。一件原本只想自己偷着乐的小事，讲给对方听，就多了一个真心替你高兴的人。"],
-"BC":["专属后援","一个人擅长在人前为朋友喝彩，另一个总能察觉热闹过后的疲惫。你们表达关心的方式不同，却都能让习惯照顾别人的那个人，也安心被照顾一次。"],
-"BD":["灵感共犯","一个容易被有趣的想法打动，一个总能从日常小事里发现新鲜角度。别人听过就笑了，你们却会顺着彼此的话再想一步，把玩笑变成两个人都想试试的小计划。"],
-"CC":["同频知己","你们都需要一点时间体会情绪，也愿意给对方同样的耐心。即使当晚有些话没说完，过几天再见，彼此还记得上次聊到了哪里。这份被记得的感觉，让你们越来越亲近。"],
-"CD":["深夜谈友","一个人听得出玩笑背后的心事，另一个善于给纠结已久的事情换个角度。你们常从一句闲聊开始，聊到后来，一个终于说出了心里话，另一个也想通了困扰自己的事。"],
-"DD":["最佳损友","你们都喜欢接招，也欣赏对方回敬得漂亮。熟悉让你们敢于互相调侃，信任让你们知道哪一句该收。跟对方在一起，连自己的糗事都愿意第一个讲。"]
-};
-function pairProfile(one,two){let x=flavorGroup[one]||"A",y=flavorGroup[two]||"A";let key=[x,y].sort().join("");return pairProfiles[key]||pairProfiles.AA}
-function result(){let score={};a.forEach((v,n)=>{let k=K[n][v];score[k]=(score[k]||0)+1});current=Object.keys(score).sort((x,y)=>score[y]-score[x]||x.localeCompare(y,"zh"))[0];let p=P[current];el("name").textContent=current;el("resultAvatar").src="assets/avatars/"+AVATAR[current];el("drink").textContent="专属调酒灵感："+p[0];el("desc").textContent=p[1];el("scene").textContent="这次选择呈现的是你在跨年社交情境中的当下反应，不是固定不变的性格标签。";el("flavor").textContent=p[2];renderPersonalDrink();el("tags").innerHTML='<span class="tag">风味方向：'+p[2].split("：")[0]+'</span><span class="tag">本次匹配：'+score[current]+' / 3</span><span class="tag">跨年限定</span>';if(friend){let same=a.filter((v,n)=>v===friend[n]).length;el("matecard").hidden=false;let fs={};friend.forEach((v,n)=>{let t=K[n][v];fs[t]=(fs[t]||0)+1});let friendType=Object.keys(fs).sort((x,y)=>fs[y]-fs[x])[0];let shared=a.map((v,n)=>v===friend[n]?Q[n][1][v]:null).filter(Boolean);let diff=a.map((v,n)=>v!==friend[n]?"第"+(n+1)+"题：你选「"+Q[n][1][v]+"」，朋友选「"+Q[n][1][friend[n]]+"」":null).filter(Boolean);let profile=pairProfile(current,friendType);let pair=profile[0],pairDesc=profile[1];el("mate").innerHTML=`<div class="pair-result"><div class="pair-kicker">YOUR DUO TYPE · 双人酒格关系</div><div class="pair-title">${pair}</div><p class="pair-desc">${pairDesc}</p><div class="pair-types">你：${current}（${({"A":"酸爽明亮","B":"清甜柔和","C":"醇厚温润","D":"清苦馥郁"}[flavorGroup[current]])}）<br>朋友：${friendType}（${({"A":"酸爽明亮","B":"清甜柔和","C":"醇厚温润","D":"清苦馥郁"}[flavorGroup[friendType]])}）</div></div><p>你们有 ${same} 道题选择相同（${Math.round(same/12*100)}%）。</p><p><strong>共同选择：</strong>${shared.slice(0,3).join("；")||"没有完全相同的选择"}</p><p><strong>不同反应：</strong>${diff.slice(0,3).join("；")||"你们几乎完全同频"}</p>`;}page("result")}
-el("start").onclick=()=>{a=[];i=0;page("quiz");render()};el("again").onclick=()=>{a=[];i=0;friend=null;history.replaceState(null,"",location.pathname);el("matecard").hidden=true;page("home")};
-el("copy").onclick=async()=>{let p=P[current],t="我的跨年酒格是【"+current+"】！\n"+p[1]+"\n专属调酒灵感："+p[0]+"\n"+p[2]+"\n快来测测你的跨年酒格！";try{await navigator.clipboard.writeText(t);el("copy").textContent="已复制 ✓"}catch(e){prompt("复制以下内容",t)}};
-el("invite").onclick=async()=>{let code=a.map(v=>"ABCD"[v]).join(""),url=location.origin+location.pathname+"?mate="+code;try{await navigator.clipboard.writeText(url);el("invite").textContent="邀请链接已复制 ✓"}catch(e){prompt("复制邀请链接",url)}};
-let code=new URLSearchParams(location.search).get("mate");if(code&&/^[ABCD]{12}$/.test(code)){friend=[...code].map(x=>"ABCD".indexOf(x));el("start").textContent="接受邀请 · 测测我们的默契 ↗"}
-</script><script>
-const drinkData=[
-{name:"特曲晶彩花椒菠萝",base:"特曲晶彩",flavor:"菠萝、花椒",group:"酸爽明亮",tags:["热带果香","轻麻","鲜明"],recipe:"当前可检索到的原稿记录了酒款名称与风味方向，尚未检索到这款的完整用量和制作步骤。",ingredients:"菠萝、花椒",method:"原稿未载明具体工艺"},
-{name:"黑盖蓝莓酸酒",base:"黑盖",flavor:"蓝莓",group:"酸爽明亮",tags:["莓果","酸甜","清亮"],recipe:"黑盖 20ml + 蓝莓泥 25ml + 柠檬 15ml + 糖浆 8ml + 鹰嘴豆汁/蛋清 15ml（可选）。",ingredients:"蓝莓泥、柠檬、糖浆、鹰嘴豆汁或蛋清（可选）",method:"加冰摇匀，双重过滤入杯。"},
-{name:"百调精酿青梅",base:"百调精酿",flavor:"青梅",group:"酸爽明亮",tags:["青梅","麦芽","清爽"],recipe:"百调精酿 130ml + 李梅梅 35ml + 青柠 8ml + 苏打 20ml（可选）。",ingredients:"李梅梅、青柠、苏打（可选）",method:"杯中加冰，先加入李梅梅与青柠，再缓慢倒入精酿；啤酒最后加入，不摇晃。"},
-{name:"李梅梅桂花青梅冷萃",base:"李梅梅",flavor:"青梅、桂花",group:"酸爽明亮",tags:["青梅","桂花","茶香"],recipe:"李梅梅 50ml + 冷萃乌龙 30ml + 桂花糖浆 6ml + 柠檬 10ml + 苏打 30ml。",ingredients:"冷萃乌龙、桂花糖浆、柠檬、苏打",method:"加冰摇匀后过滤入杯，最后补苏打。"},
-{name:"高光玫瑰荔枝马天尼",base:"高光",flavor:"玫瑰、荔枝",group:"清甜柔和",tags:["花香","荔枝","柔和"],recipe:"高光 25ml + 荔枝汁 30ml + 玫瑰糖浆 5ml + 柠檬 8ml + 干味美思 10ml（可选）。",ingredients:"荔枝汁、玫瑰糖浆、柠檬、干味美思（可选）",method:"加冰摇匀，双重过滤入冰镇马天尼杯。"},
-{name:"二曲西瓜薄荷",base:"二曲/头曲（原稿配方使用头曲）",flavor:"西瓜、薄荷",group:"清甜柔和",tags:["西瓜","薄荷","气泡"],recipe:"头曲 20ml + 西瓜汁 55ml + 青柠 10ml + 薄荷糖浆 5ml + 苏打 70ml。",ingredients:"西瓜汁、青柠、薄荷糖浆、苏打",method:"加冰摇匀后倒入高球杯，补苏打轻搅。"},
-{name:"黑盖蜜桃乌梅宾治",base:"黑盖",flavor:"蜜桃、乌梅",group:"清甜柔和",tags:["蜜桃","乌梅","酸甜"],recipe:"黑盖 15ml + 蜜桃汁 40ml + 酸梅汤 50ml + 柠檬 8ml + 蜂蜜糖浆 5ml + 苏打 40ml。",ingredients:"蜜桃汁、酸梅汤、柠檬、蜂蜜糖浆、苏打",method:"加冰摇匀，过滤入杯后补苏打。"},
-{name:"百调精酿白桃茉莉",base:"百调精酿（原稿建议）",flavor:"白桃、茉莉",group:"清甜柔和",tags:["白桃","茉莉","麦芽"],recipe:"百调精酿 140ml + 白桃汁 30ml + 茉莉茶 20ml + 柠檬 5ml。",ingredients:"白桃汁、茉莉茶、柠檬",method:"杯中加冰，先加入白桃汁、茉莉茶与柠檬，最后缓慢倒入精酿，不摇晃。"},
-{name:"茗酿咖啡马天尼",base:"茗酿",flavor:"咖啡",group:"醇厚温润",tags:["咖啡","烘焙","绵密"],recipe:"茗酿 15ml + 浓缩咖啡 25ml + 咖啡利口酒 15ml + 糖浆 5ml + 盐水 1 滴。",ingredients:"浓缩咖啡、咖啡利口酒、糖浆、盐水",method:"加冰充分摇匀，过滤入冰镇马天尼杯。"},
-{name:"特曲晶彩陈皮曼哈顿",base:"特曲晶彩",flavor:"陈皮",group:"醇厚温润",tags:["陈皮","香料","醇厚"],recipe:"当前可检索到的原稿有“1952 陈皮曼哈顿式”：1952 15ml + 甜味美思 15ml + 陈皮糖浆 5ml + 苦精 1–2 dash；并非明确标注为特曲晶彩版本。",ingredients:"甜味美思、陈皮糖浆、苦精",method:"原稿建议加冰搅拌后滤入冰镇杯；基酒版本需按原酒单复核。"},
-{name:"窖龄桂花",base:"窖龄酒",flavor:"桂花",group:"醇厚温润",tags:["桂花","蜂蜜","陈香"],recipe:"窖龄酒 20ml + 桂花蜂蜜糖浆 5ml + 芳香苦精 2 dash + 橙皮。",ingredients:"桂花蜂蜜糖浆、芳香苦精、橙皮",method:"加冰搅拌至冰透，滤入杯中，以橙皮表达香气。"},
-{name:"国窖橙香",base:"国窖1573",flavor:"橙香",group:"醇厚温润",tags:["橙皮","香料","厚实"],recipe:"国窖 1573 15ml + 橙皮糖浆 5ml + 芳香苦精 2 dash + 少量水 + 橙皮。",ingredients:"橙皮糖浆、芳香苦精、少量水、橙皮",method:"加冰搅拌，滤入冰镇杯，以橙皮装饰。"},
-{name:"百调精酿热带沙瓦",base:"百调精酿",flavor:"热带水果",group:"清苦馥郁",tags:["热带果香","酸感","气泡"],recipe:"百调精酿 150ml + 百香果汁 20ml + 柠檬 8ml + 蜂蜜糖浆 5ml。",ingredients:"百香果汁、柠檬、蜂蜜糖浆",method:"杯中加冰，加入果汁与糖浆轻搅，最后缓慢补入精酿。"},
-{name:"高光柠檬乌龙苏打",base:"高光",flavor:"柠檬、乌龙",group:"清苦馥郁",tags:["乌龙","柠檬","气泡"],recipe:"高光 20ml + 冷泡乌龙 40ml + 柠檬 8ml + 苏打 100ml + 糖浆 0–5ml。",ingredients:"冷泡乌龙、柠檬、苏打、糖浆（可选）",method:"冰杯中加入高光、乌龙与柠檬，轻搅后补苏打。"},
-{name:"二曲薄荷柠檬苏打",base:"二曲",flavor:"薄荷、柠檬",group:"清苦馥郁",tags:["薄荷","柠檬","清凉"],recipe:"二曲 15ml + 柠檬 8ml + 薄荷糖浆 5ml + 苏打 120ml。",ingredients:"柠檬、薄荷糖浆、苏打",method:"杯中加冰，加入二曲、柠檬与薄荷糖浆，补苏打轻搅。"},
-{name:"茗酿青瓜气泡",base:"茗酿",flavor:"青瓜、气泡",group:"清苦馥郁",tags:["青瓜","清新","气泡"],recipe:"茗酿 15ml + 黄瓜汁 25ml + 汤力水 100ml + 青柠 5ml + 盐水 1–2 滴。",ingredients:"黄瓜汁、汤力水、青柠、盐水",method:"加冰直调，轻轻搅匀即可。"}
-];
-function recipeMarkup(d,n){return '<details class="recipe" id="recipe-'+n+'"><summary>'+String(n+1).padStart(2,'0')+' · '+d.name+'</summary><div class="recipe-body"><div class="recipe-meta"><span class="recipe-tag">'+d.group+'</span><span class="recipe-tag">基酒：'+d.base+'</span>'+d.tags.map(t=>'<span class="recipe-tag">'+t+'</span>').join('')+'</div><h4>主配方</h4><p>'+d.recipe+'</p><h4>风味原料</h4><p>'+d.ingredients+'</p><h4>制作方式</h4><p>'+d.method+'</p></div></details>'}
-function renderDrinkData(){const e=document.getElementById('recipeList');if(e)e.innerHTML=drinkData.map(recipeMarkup).join('');}
-function renderPersonalDrink(){const e=document.getElementById('personalDrink');if(!e)return;const d=drinkData.find(x=>x.name===P[current]?.[0]);if(!d){e.innerHTML='<div class="eyebrow">YOUR MATCH</div><p>完成测试后，这里会显示与你匹配的专属调酒。</p>';return}e.innerHTML='<div class="eyebrow">YOUR MATCH · 本次专属调酒</div><h3>'+d.name+'</h3><p>基酒：'+d.base+'　｜　风味：'+d.flavor+'</p><div class="recipe-meta">'+d.tags.map(t=>'<span class="recipe-tag">'+t+'</span>').join('')+'</div><p><strong>主配方：</strong>'+d.recipe+'</p><button class="btn" type="button" onclick="document.getElementById(\'recipe-'+drinkData.indexOf(d)+'\').open=true;document.getElementById(\'recipe-'+drinkData.indexOf(d)+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">查看完整酒单卡片</button>'}
-let capsuleRecorder=null,capsuleChunks=[],capsuleAudio='';
-document.getElementById('recordAudio')?.addEventListener('click',async()=>{let b=document.getElementById('recordAudio');if(capsuleRecorder&&capsuleRecorder.state==='recording'){capsuleRecorder.stop();b.textContent='重新录音';return}try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});capsuleRecorder=new MediaRecorder(stream);capsuleChunks=[];capsuleRecorder.ondataavailable=e=>capsuleChunks.push(e.data);capsuleRecorder.onstop=()=>{let blob=new Blob(capsuleChunks,{type:'audio/webm'});let reader=new FileReader();reader.onload=()=>{capsuleAudio=reader.result;let a=document.getElementById('audioPreview');a.src=capsuleAudio;a.hidden=false;document.getElementById('recordState').textContent='录音完成'};reader.readAsDataURL(blob);stream.getTracks().forEach(t=>t.stop())};capsuleRecorder.start();b.textContent='结束录音';document.getElementById('recordState').textContent='正在录音…'}catch(e){document.getElementById('recordState').textContent='请允许浏览器使用麦克风'}})
-async function saveCapsule(){let item={mode:document.getElementById('capsuleMode').value,visibility:document.getElementById('capsuleVisibility').value,title:document.getElementById('capsuleTitle').value,text:document.getElementById('capsuleText').value,date:document.getElementById('openDate').value,photo:'',audio:capsuleAudio};let f=document.getElementById('capsulePhoto').files[0];let save=p=>{item.photo=p;let a=JSON.parse(localStorage.getItem('wzm_capsules')||'[]');a.unshift(item);localStorage.setItem('wzm_capsules',JSON.stringify(a));renderCapsules();if(item.mode==='shared'){let b=document.createElement('button');b.className='btn alt';b.textContent='复制共同封藏邀请链接（文字）';b.onclick=()=>{let payload=btoa(unescape(encodeURIComponent(JSON.stringify({title:item.title,text:item.text,date:item.date}))));let link=location.origin+location.pathname+'?capsule='+payload;navigator.clipboard.writeText(link).then(()=>b.textContent='邀请链接已复制 ✓').catch(()=>prompt('复制邀请链接',link))};document.getElementById('capsuleArchive').prepend(b)}};if(f){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(f)}else save('')}
-function renderCapsules(){let e=document.getElementById('capsuleArchive');if(!e)return;let a=JSON.parse(localStorage.getItem('wzm_capsules')||'[]');e.innerHTML=a.map(x=>'<div class="recipe"><b>'+x.title+'</b><p>'+x.text+'</p><small>开启日期：'+(x.date||'未设置')+' · '+(x.mode==='shared'?'共同封藏':'个人封藏')+'</small>'+(x.photo?'<img src="'+x.photo+'" style="max-width:100%">':'')+(x.audio?'<p><audio controls src="'+x.audio+'"></audio></p>':'')+'</div>').join('')||'暂无封藏记录'}
-renderDrinkData();renderCapsules();
-document.getElementById('runSeal')?.addEventListener('click',()=>{let r=document.getElementById('capsuleRitual'),c=document.getElementById('ritualCaption'),b=document.getElementById('runSeal');r.classList.remove('ritual-running');void r.offsetWidth;r.classList.add('ritual-running');b.disabled=true;b.textContent='封藏进行中…';c.textContent='第一步：酒坛入位';setTimeout(()=>c.textContent='第二步：覆上封藏布',650);setTimeout(()=>c.textContent='第三步：系紧封藏绳',1450);setTimeout(()=>c.textContent='第四步：钤下专属印记',2250);setTimeout(()=>{c.textContent='封藏完成。把这一晚留给明年的自己。';b.disabled=false;b.textContent='再次观看封藏仪式'},3300)});
-let incomingCapsule=new URLSearchParams(location.search).get('capsule');if(incomingCapsule){try{let data=JSON.parse(decodeURIComponent(escape(atob(incomingCapsule))));document.getElementById('capsuleTitle').value=data.title||'';document.getElementById('capsuleText').value=data.text||'';document.getElementById('openDate').value=data.date||'';document.getElementById('capsuleMode').value='shared';page('capsule')}catch(e){}}
-</script></body></html>
+<section id="quiz" class="panel" hidden><p class="eyebrow">酒格测试</p><h1 id="quiz-heading" tabindex="-1">跨年夜的你</h1><div id="quiz-body"></div></section>
+<section id="match" class="panel" hidden><p class="eyebrow">酒搭子匹配</p><h1>我们有多合拍？</h1><div id="match-body"></div></section>
+<section id="capsule" class="panel" hidden>
+<p class="eyebrow">数字封藏</p><h1>把这一刻留下</h1>
+<div id="capsule-lock" hidden></div>
+<div id="capsule-content">
+<div class="ritual" id="ritual" aria-hidden="true"><div class="cellar-glow"></div><div class="jar"><i></i><b>藏</b></div><div class="imprint">封</div></div>
+<div id="capsule-import"></div>
+<form id="capsule-form">
+<label>封藏方式<select name="mode"><option value="solo">只封藏自己的记忆</option><option value="duo">和朋友一起封藏</option></select></label>
+<p class="note" id="duo-note" hidden>写下你的那一份，把邀请链接发给好友。好友补写并封坛后，可以把共同封藏链接发回给你。</p>
+<label>此刻的情绪<select name="mood" required><option value="">选一个最贴近的词</option><option>雀跃</option><option>踏实</option><option>想念</option><option>释然</option><option>酸涩</option><option>说不清</option></select></label>
+<label>想留下的记忆<textarea name="memory" required maxlength="1000" rows="5" placeholder="写下今天想记住的一幕……"></textarea></label>
+<label>开启日期<input name="date" type="date" required></label>
+<p class="note">写下记忆，封坛盖印。胶囊保存在当前浏览器，清除网站数据会同时清除胶囊。</p>
+<button class="button">落印封藏</button>
+</form>
+<p id="status" role="status"></p><div id="capsules"></div>
+</div>
+</section>
+</main>
+<footer class="wrap footer"><span>今夜酒格</span><span>娱乐测试 · 无需饮酒即可参与</span></footer>
+</body>
+</html>

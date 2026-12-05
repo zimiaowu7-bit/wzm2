@@ -1,10 +1,19 @@
-# 节日酒格
+# 今夜酒格
+
+原始网站源码恢复版。
 
 ## 在线体验
 
-- **Vercel 部署版**：[https://wzm2.vercel.app/](https://wzm2.vercel.app/)
-- **GPT 原始体验版**：[https://jie-ri-jiu-ge.oakenstarfish1.chatgpt.site/](https://jie-ri-jiu-ge.oakenstarfish1.chatgpt.site/)
+- Vercel：https://wzm2.vercel.app/
+- 原始 GPT 网站：https://jie-ri-jiu-ge.oakenstarfish1.chatgpt.site/
 
-## 源码说明
+## 项目文件
 
-本仓库包含跨年酒格测试页面、16 个像素角色素材和像素酒吧场景。主页面为 `index.html`，图片素材位于 `assets/`。
+- index.html：网站入口与页面结构
+- style.css：像素酒吧主题视觉
+- scenes.css / scenes.js：不同题目的互动场景
+- data.js / profiles.js：题目与 16 种酒格资料
+- match-data.js：好友匹配资料
+- pixel.js：像素角色绘制
+- app.js：测试、结果、酒搭子与数字封藏交互
+- bar.webp：中西结合像素酒吧封面图

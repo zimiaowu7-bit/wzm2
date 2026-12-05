@@ -1,0 +1,20 @@
+.pixel-scene,.pixel-choice{image-rendering:pixelated;image-rendering:crisp-edges}
+.pixel-scene{display:block;width:100%;height:auto;max-height:210px;object-fit:contain;background:#302540;border-block:2px solid #9c627e;margin:12px 0 18px}
+.pixel-choice{width:66px;height:54px;object-fit:contain;flex:0 0 auto}
+button.option:has(.pixel-choice){display:flex;align-items:center;gap:12px}
+.seal-film{margin:12px 0;color:#ffc780;text-align:center}.seal-film .pixel-scene{margin-bottom:8px}
+@media(max-width:540px){.pixel-choice{width:47px;height:39px}button.option:has(.pixel-choice){gap:8px}}
+button.option:has(.pixel-choice){display:grid;grid-template-rows:auto 1fr;gap:10px;align-items:start;position:relative;padding:10px 12px 15px}
+.pixel-choice{width:100%;height:auto;aspect-ratio:2.65;object-fit:contain;background:#302643;border-bottom:2px solid #714965}
+.result-profile{display:grid;grid-template-columns:minmax(105px,155px) 1fr;gap:20px;align-items:center;margin:16px 0}
+.result-profile .eyebrow{margin:6px 0}.result-profile .lead{margin:4px 0}
+.pixel-profile{display:block;width:100%;image-rendering:pixelated;border:1px solid #72566e}
+@media(max-width:540px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}.pixel-choice{aspect-ratio:1.55}.result-profile{grid-template-columns:94px 1fr;gap:12px;padding:12px}}
+.profile-story{line-height:1.85}
+.profile-insight{margin-top:14px;padding-top:10px;border-top:1px solid #705068;color:#e3c6d0}
+.profile-insight summary{cursor:pointer;color:#ffba99;font-weight:650}
+.profile-insight strong{display:block;margin:8px 0 2px;color:#f5decd}
+#quiz-body .scene:has(+ .pixel-scene){min-height:0;margin-bottom:0;padding:8px 13px;box-shadow:none}
+#quiz-body .pixel-scene{max-height:none;margin-top:0;border:2px solid #885b67;box-shadow:4px 4px #1a1126}
+.pixel-choice,.pixel-profile,.pixel-scene,.art img{image-rendering:pixelated}
+@media(max-width:540px){.result-profile:has(.profile-story){grid-template-columns:1fr}.result-profile:has(.profile-story) .pixel-profile{width:136px}}
