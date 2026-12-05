@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d25">
+<title>今夜，什么酒格？</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="pixel.js" defer></script>
+<link rel="stylesheet" href="scenes.css">
+<script src="profiles.js" defer></script>
+<script src="scenes.js" defer></script>
+<script src="match-data.js" defer></script>
+<script src="drinks.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="wrap header">
+<a class="brand" href="#"><span class="seal">酒</span> 今夜酒格</a>
+<nav aria-label="体验导航"><a href="#match">酒搭子</a><a href="#bar">调酒台</a><a href="#capsule">数字封藏</a></nav>
+</header>
+<main id="main" class="wrap">
+<section id="home">
+<div class="hero">
+<div class="hero-copy">
+<p class="eyebrow">跨年夜酒格测试</p>
+<h1>跨年夜，<br>你是哪种<span>酒格？</span></h1>
+<p class="intro">和朋友去海岸酒吧跨年。<br>从见面前到散场，用 12 个选择测出你的酒格。</p>
+<a class="button" href="#quiz">开始测酒格</a>
+</div>
+<div class="art"><img src="bar.webp" alt="霓虹灯照亮木格窗、酒坛与西式吧台"></div>
+</div>
+<div class="features">
+<a href="#quiz"><span>✷</span><h2>测测你的酒格</h2><p>答完 12 题，解锁 16 种酒格之一，找到对应的泸州老窖主题调酒。</p></a>
+<a href="#match"><span>◇</span><h2>找你的酒搭子</h2><p>邀朋友一起测，看看你们是同频还是互补。</p></a>
+<a href="#capsule"><span>✧</span><h2>封藏一刻</h2><p>把今夜的情绪和一段记忆，留给未来的自己。</p></a>
+</div>
+</section>
+<section id="quiz" class="panel" hidden><p class="eyebrow">酒格测试</p><h1 id="quiz-heading" tabindex="-1">跨年夜的你</h1><div id="quiz-body"></div></section>
+<section id="match" class="panel" hidden><p class="eyebrow">酒搭子匹配</p><h1>我们有多合拍？</h1><div id="match-body"></div></section>
+<section id="bar" class="panel" hidden>
+<p class="eyebrow">PERSONAL COCKTAIL BAR</p>
+<h1>你的专属调酒台</h1>
+<p class="lead">先看与你的酒格匹配的特调，再逛完整酒单。每一款都保留基酒、配方、制作方式与风味信息。</p>
+<div id="bar-body"></div>
+</section>
+<section id="capsule" class="panel" hidden>
+<p class="eyebrow">数字封藏</p><h1>把这一刻留下</h1>
+<div id="capsule-lock" hidden></div>
+<div id="capsule-content">
+<div class="ritual" id="ritual" aria-hidden="true"><div class="cellar-glow"></div><div class="jar"><i></i><b>藏</b></div><div class="imprint">封</div></div>
+<div id="capsule-import"></div>
+<form id="capsule-form">
+<label>封藏方式<select name="mode"><option value="solo">只封藏自己的记忆</option><option value="duo">和朋友一起封藏</option></select></label>
+<p class="note" id="duo-note" hidden>写下你的那一份，把邀请链接发给好友。好友补写并封坛后，可以把共同封藏链接发回给你。</p>
+<label>此刻的情绪<select name="mood" required><option value="">选一个最贴近的词</option><option>雀跃</option><option>踏实</option><option>想念</option><option>释然</option><option>酸涩</option><option>说不清</option></select></label>
+<label>想留下的记忆<textarea name="memory" required maxlength="1000" rows="5" placeholder="写下今天想记住的一幕……"></textarea></label>
+<label>开启日期<input name="date" type="date" required></label>
+<p class="note">写下记忆，封坛盖印。胶囊保存在当前浏览器，清除网站数据会同时清除胶囊。</p>
+<button class="button">落印封藏</button>
+</form>
+<p id="status" role="status"></p><div id="capsules"></div>
+</div>
+</section>
+</main>
+<footer class="wrap footer"><span>今夜酒格</span><span>娱乐测试 · 无需饮酒即可参与</span></footer>
+</body>
+</html>
